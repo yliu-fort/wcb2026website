@@ -465,9 +465,12 @@ Skjemaker by hand — the site cannot do it.
 **Abstract deadline extended, 30 November 2026.** It moved from 30 November to
 15 December 2026, announced on 30 November itself. The site marks the date
 "(extended)" in red wherever it gives it (`abstractDeadlineExtended` in
-`src/config.js`), so that nobody counts on a second extension. It was set to
-go live at 08:00 Oslo time on 30 November, with nobody at hand, by a timer on
-the self-hosting VM that merges the pull request.
+`src/config.js`), so that nobody counts on a second extension. It went live at
+08:00 Oslo time on 30 November, with nobody at hand, by a timer on the
+self-hosting VM. Until that moment the change existed only on the VM: the
+repository is public, so a branch or pull request opened in advance would have
+announced the extension early. The timer pushed it, opened the pull request
+and merged it once the checks passed.
 
 Form 1's description used to quote the date — "Submission opens 30 August 2026
 and closes 30 November 2026" — and Skjemaker cannot change copy on a schedule.
