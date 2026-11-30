@@ -448,7 +448,7 @@ From `KEY_DATES` in `src/config.js`:
 | Date | Event |
 |---|---|
 | 30 Aug 2026 | Abstract submission opens |
-| 30 Nov 2026 | Abstract submission deadline |
+| 15 Dec 2026 | Abstract submission deadline, extended from 30 Nov 2026 |
 | Dec 2026 | Notification of acceptance — the ID is reused, not reissued |
 | Mid-Dec 2026 | Registration opens |
 | 30 Jan 2027 | Fee waiver application deadline (early-career presenters) |
@@ -461,6 +461,28 @@ date, 12 February 2027, for presenters and other participants alike, and
 registration opens in mid-December. Form 2's description quoted the old date
 ("Presenting authors must register by 12 January 2027") and has to be changed in
 Skjemaker by hand — the site cannot do it.
+
+**Abstract deadline extended, 30 November 2026.** It moved from 30 November to
+15 December 2026, announced on 30 November itself. The site marks the date
+"(extended)" in red wherever it gives it (`abstractDeadlineExtended` in
+`src/config.js`), so that nobody counts on a second extension. It went live at
+08:00 Oslo time on 30 November, with nobody at hand, by a timer on the
+self-hosting VM. Until that moment the change existed only on the VM: the
+repository is public, so a branch or pull request opened in advance would have
+announced the extension early. The timer pushed it, opened the pull request
+and merged it once the checks passed.
+
+Form 1's description used to quote the date — "Submission opens 30 August 2026
+and closes 30 November 2026" — and Skjemaker cannot change copy on a schedule.
+So on 27 November, ahead of the extension, it was made date-neutral in
+Skjemaker: "Submission opened on 30 August 2026. The deadline is given under
+Key Dates on the workshop website, wavecoupling2027.eu." That is true on
+either side of the extension, so the form never contradicts the site.
+
+**Form 1 does not close by itself.** Its Automatic Scheduling and Limit
+Submission are both off (checked 27 November 2026), so it went on accepting
+abstracts past 30 November without any change, and it will go on past
+15 December until someone closes it or schedules it in Skjemaker.
 
 ## The registration fee has a hard deadline of December 2026
 
