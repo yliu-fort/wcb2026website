@@ -450,7 +450,7 @@ From `KEY_DATES` in `src/config.js`:
 | 30 Aug 2026 | Abstract submission opens |
 | 15 Dec 2026 | Abstract submission deadline, extended from 30 Nov 2026 |
 | Dec 2026 | Notification of acceptance — the ID is reused, not reissued |
-| Mid-Dec 2026 | Registration opens |
+| Late Dec 2026 / early Jan 2027 | Registration opens (expected) |
 | 30 Jan 2027 | Fee waiver application deadline (early-career presenters) |
 | 12 Feb 2027 | Registration deadline, everyone |
 | 12–15 Apr 2027 | Workshop |
@@ -461,6 +461,11 @@ date, 12 February 2027, for presenters and other participants alike, and
 registration opens in mid-December. Form 2's description quoted the old date
 ("Presenting authors must register by 12 January 2027") and has to be changed in
 Skjemaker by hand — the site cannot do it.
+
+**Opening moved, December 2026.** Registration is now expected to open in late
+December 2026 or early January 2027 rather than mid-December. The site gives it
+as an expected window, not a date, and labels the tiles "(expected)". Form 2
+quotes no opening date, so nothing changes in Skjemaker.
 
 **Abstract deadline extended, 30 November 2026.** It moved from 30 November to
 15 December 2026, announced on 30 November itself. The site marks the date
@@ -490,7 +495,7 @@ abstracts past 30 November without any change, and it will go on past
 waiver for early-career presenters on application. The amount is not final and
 the payment route below is still open, so the rest of this section stands. Note
 that the Register buttons on the site link to Form 2 already, ahead of the
-mid-December opening — an organiser's decision — so the form is reachable before
+opening — an organiser's decision — so the form is reachable before
 the exact fee is published.
 
 Registration was designed as free because the fee model was undecided. That
@@ -559,7 +564,7 @@ Settled:
 | Form structure | Two separate forms |
 | Abstract ID | One ID for the whole lifecycle, issued in the submission receipt and reused in the acceptance email. Skjemaker entry number, prefixed: `B27-{entry_no}` — **built and working** |
 | Registration fee | Approximately NOK 5,500 (November 2026); exact amount and payment route still to be confirmed. Presenters at an early career stage may apply for a waiver by email to `application@wavecoupling2027.eu` by 30 January 2027 |
-| Timeline | Registration opens mid-December 2026 and closes 12 February 2027, one deadline for everyone |
+| Timeline | Registration is expected to open in late December 2026 or early January 2027 (moved from mid-December in December 2026) and closes 12 February 2027, one deadline for everyone |
 | Who builds the forms | Organiser, with their own UiB account |
 | Multiple abstracts per person | Allowed; registration accepts several IDs |
 | Co-author registration | Only the presenting author registers per abstract |
@@ -575,7 +580,7 @@ Open:
 | Decision | Blocking what |
 |---|---|
 | File formats, template enforcement, size limits | Built permissively (`pdf, docx, doc`, one file, no cap); tighten once UiB IT answers q1 |
-| Exact fee, and how it is paid | Opening registration in mid-December. The site says "approximately NOK 5,500" until then |
+| Exact fee, and how it is paid | Opening registration, expected late December 2026 or early January 2027. The site says "approximately NOK 5,500" until then |
 | Who counts as early career, and what a waiver application must contain | The fee-waiver section of the registration page, which currently says neither |
 | Cap on presentations per person | Field 6 help text, site copy |
 | Withdrawal deadline, and whether self-service stops once the programme is published | Building Form 3 |
