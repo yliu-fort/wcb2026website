@@ -34,8 +34,9 @@ const PAGE =
 // anchor; from the registration page it has to name the page as well.
 const section = (id) => (PAGE === 'home' ? `#${id}` : `${HOME_URL}#${id}`);
 
-// Facts in config.js are written to read inside a sentence — "Registration
-// opens in mid-December 2026", "The fee is approximately NOK 5,500" — and the
+// Facts in config.js are written to read inside a sentence — "Registration is
+// expected to open in late December 2026 or early January 2027", "The fee is
+// approximately NOK 5,500" — and the
 // date tiles want the same words standing on their own. Capitalising the first
 // letter here is what lets a tile use the config value directly; the tiles used
 // to carry their own shortened copies, which is one fee change away from the
@@ -447,7 +448,8 @@ function AbstractsRegistration() {
           <div className="absreg-card">
             <h3>Registration</h3>
             <p>
-              Registration opens in <strong>{CONF.registrationOpens}</strong>{' '}
+              Registration is expected to open in{' '}
+              <strong>{CONF.registrationOpens}</strong>{' '}
               and closes on <strong>{CONF.registrationDeadline}</strong>, for
               presenting authors and other participants alike.
             </p>
@@ -744,7 +746,7 @@ function RegistrationPage() {
         <div className="container">
           <div className="dates-grid">
             <div className="date-card">
-              <div className="label">Registration opens</div>
+              <div className="label">Registration opens (expected)</div>
               <div className="value">{tile(CONF.registrationOpens)}</div>
             </div>
             <div className="date-card">
@@ -767,7 +769,8 @@ function RegistrationPage() {
         <div className="container reg-body">
           <h2 className="section-title">How to register</h2>
           <p>
-            Registration opens in {CONF.registrationOpens} and must be
+            Registration is expected to open in {CONF.registrationOpens} and
+            must be
             completed by <strong>{CONF.registrationDeadline}</strong>. The
             workshop is open to everyone with an interest in waves and
             wave-coupled processes, and the same deadline applies whether or

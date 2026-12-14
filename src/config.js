@@ -12,7 +12,8 @@
 //
 // Deliberately its own switch rather than being inferred from whether the form
 // URLs are still placeholders. Those are two different questions: abstract
-// submission opens 30 Aug 2026 while registration does not open until December,
+// submission opens 30 Aug 2026 while registration does not open until late
+// December or early January,
 // so the registration URL is legitimately a placeholder during the months when
 // authors most need to find this site in a search.
 export const SITE = {
@@ -43,7 +44,11 @@ export const CONF = {
   // One registration deadline for everyone, presenting or not. It replaced a
   // presenters-only deadline of 12 January 2027 in November 2026 — the
   // Skjemaker registration form quotes the date too, so change both.
-  registrationOpens: "mid-December 2026",
+  // The opening is an expected window, not a fixed date (moved from
+  // mid-December in December 2026), so every sentence that uses it says "is
+  // expected to open" and the tiles are labelled "(expected)". Form 2 quotes no
+  // opening date, so changing it needs no edit in Skjemaker.
+  registrationOpens: "late December 2026 or early January 2027",
   registrationDeadline: "12 February 2027",
   // "Approximately" is the committee's word: the exact amount is not fixed yet.
   registrationFee: "approximately NOK 5,500",
@@ -113,7 +118,7 @@ export const KEY_DATES = [
     extended: CONF.abstractDeadlineExtended,
   },
   { label: "Notification of acceptance", value: "Dec 2026" },
-  { label: "Registration opens", value: "Mid-Dec 2026" },
+  { label: "Registration opens (expected)", value: "Late Dec 2026 / early Jan 2027" },
   { label: "Fee waiver application deadline", value: "30 Jan 2027", deadline: true },
   { label: "Registration deadline", value: "12 Feb 2027", deadline: true },
   { label: "Workshop", value: "12 – 15 April 2027" },
