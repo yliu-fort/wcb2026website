@@ -41,8 +41,8 @@ export const CONF = {
   abstractDeadlineExtended: true,
   // True once the deadline has passed. The site then says that submission has
   // closed, except to keynote and dedicated speakers, and stops inviting
-  // abstracts from everyone else. It does not close Form 1, which those speakers
-  // still use.
+  // abstracts from everyone else; the Key Dates tile reads "(closed)" instead of
+  // "(extended)". It does not close Form 1, which those speakers still use.
   abstractClosed: true,
   decisionDate: "December 2026",
   // One registration deadline for everyone, presenting or not. It replaced a
@@ -112,7 +112,8 @@ export const placeholderForms = () =>
     .filter(([, f]) => f.url.includes("REPLACE_WITH"))
     .map(([name]) => name);
 
-// `extended: true` puts a red "(extended)" after the value.
+// `extended: true` puts a red "(extended)" after the value, and `closed: true` a
+// red "(closed)" in its place.
 export const KEY_DATES = [
   { label: "Abstract submission opens", value: "30 Aug 2026" },
   {
@@ -120,6 +121,7 @@ export const KEY_DATES = [
     value: "15 Dec 2026",
     deadline: true,
     extended: CONF.abstractDeadlineExtended,
+    closed: CONF.abstractClosed,
   },
   { label: "Notification of acceptance", value: "Dec 2026" },
   { label: "Registration opens (expected)", value: "Late Dec 2026 / early Jan 2027" },

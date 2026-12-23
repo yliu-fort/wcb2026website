@@ -45,16 +45,17 @@ const tile = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ============ Components ============
 
-// The red "(extended)" after a deadline that has already been moved once, so
-// that nobody plans on it moving again. One component, so that the places that
-// give the same deadline cannot disagree about how it looks. Renders nothing
-// when `when` is false, which is how the marker comes off again.
-function Extended({ when }) {
+// The red marker after a deadline: "(extended)" once it has been moved, so that
+// nobody plans on it moving again, and "(closed)" once it has passed. One
+// component, so that the places that give the same deadline cannot disagree
+// about how it looks. Renders nothing when `when` is false, which is how the
+// marker comes off again.
+function DateMark({ when, text }) {
   if (!when) return null;
   return (
     <>
       {' '}
-      <span className="extended-mark">(extended)</span>
+      <span className="date-mark">({text})</span>
     </>
   );
 }
@@ -401,7 +402,8 @@ function KeyDates() {
               <div className="label">{d.label}</div>
               <div className="value">
                 {d.value}
-                <Extended when={d.extended} />
+                <DateMark when={d.extended && !d.closed} text="extended" />
+                <DateMark when={d.closed} text="closed" />
               </div>
             </div>
           ))}
@@ -439,7 +441,7 @@ function AbstractsRegistration() {
                 Submit a one-page abstract in PDF format between{' '}
                 <strong>{CONF.abstractOpens}</strong> and{' '}
                 <strong>{CONF.abstractDeadline}</strong>
-                <Extended when={CONF.abstractDeadlineExtended} />. Please start from the
+                <DateMark when={CONF.abstractDeadlineExtended} text="extended" />. Please start from the
                 template and follow the instructions in{' '}
                 <a href="#for-authors">Information for Authors</a>.
               </p>
@@ -521,7 +523,7 @@ function InfoForAuthors() {
                 Abstracts are submitted through the{' '}
                 <a href="#abstracts">abstract submission form</a> between{' '}
                 {CONF.abstractOpens} and {CONF.abstractDeadline}
-                <Extended when={CONF.abstractDeadlineExtended} />. You will receive
+                <DateMark when={CONF.abstractDeadlineExtended} text="extended" />. You will receive
                 an email receipt with an abstract ID; it is required when
                 registering as a presenting author.
               </>

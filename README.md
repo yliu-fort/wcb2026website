@@ -69,8 +69,9 @@ Common tasks:
   the deadline too and has to be changed there by hand.
 - **Close or reopen abstract submission**: `abstractClosed` in `CONF`. While it
   is true, the site says submission has closed except to keynote and dedicated
-  speakers. It only changes what the site says; the form in Skjemaker keeps
-  accepting abstracts until someone closes it there.
+  speakers, and the Key Dates tile reads "(closed)" instead of "(extended)". It
+  only changes what the site says; the form in Skjemaker keeps accepting
+  abstracts until someone closes it there.
 
 The site is two pages built from one bundle: the workshop page (`index.html`)
 and the registration page (`registration/index.html`, served at
