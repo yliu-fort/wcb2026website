@@ -1266,6 +1266,14 @@
       display: block;
   }
 
+  /* Under the 49.6px of the EU flag, by the rule above. The file has white space
+     around the drawing, so the mark itself is about 31px tall. */
+  .matnorveg-mark img {
+      height: 48px;
+      max-width: 100%;
+      display: block;
+  }
+
   .funding-sub {
       font-weight: 400;
       color: var(--muted);

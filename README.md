@@ -113,8 +113,8 @@ this cannot quietly come back.
 ## Funding acknowledgment
 
 The Sponsors section uses each funder's own published file rather than a
-composition of our own, because in both cases the rules are about the file, not
-just the artwork:
+composition of our own. For ERC and the Research Council the rules are about the
+file, not just the artwork:
 
 - **ERC + EU** is one image, `logo-erc-eu.png`, taken from
   [erc.europa.eu/support/logos](https://erc.europa.eu/support/logos). ERC
@@ -128,12 +128,14 @@ just the artwork:
   funded project **must not use the institutional Forskningsrådet logo** — there
   is a dedicated mark for exactly this purpose, and this is it. Source:
   [identitet.forskningsradet.no](https://identitet.forskningsradet.no/verktoykasse/logo).
+- **MatNorVeg**, the Norwegian Mathematics Network, is `logo-matnorveg.svg`, the
+  file sent to the organisers in December 2026.
 
 The EU emblem must not be smaller than any other logo in that strip. Inside
 ERC's combined file the flag block is 68.8% of the file's height, so the two
 heights in `styles.css` (72px lockup, 40px RCN mark) put the flag at 49.6px
-against 40px. Both numbers carry a comment saying so; changing either one means
-re-checking the other.
+against 40px, and the MatNorVeg file is held at 48px. The numbers carry comments
+saying so; changing any one means re-checking the others.
 
 Still missing from the acknowledgment text: the ERC grant agreement number and
 the RCN project number.
