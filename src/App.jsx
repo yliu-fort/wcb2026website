@@ -716,6 +716,12 @@ function Sponsors() {
             />
             <span className="funding-sub">EVALMIT network</span>
           </div>
+          <div className="funding-item matnorveg-mark">
+            <img
+              src={asset('logo-matnorveg.svg')}
+              alt="MatNorVeg — Norwegian Mathematics Network"
+            />
+          </div>
         </div>
         <p className="funding-disclaimer">
           Funded by the European Union. Views and opinions expressed are
