@@ -201,7 +201,7 @@ the other, or submissions arrive tagged with a theme the site does not list.
 | # | Field | Type | Required | Notes |
 |---|---|---|---|---|
 | 1 | Full name | Text | ✓ | |
-| 2 | Email | Email | ✓ | Drives the auto-responder |
+| 2 | Email | Email | ✓ | Drove the auto-responder, which is off since 23 December 2026 |
 | 3 | Affiliation | Text | ✓ | |
 | 4 | Country | Dropdown | ✓ | |
 | 5 | Are you presenting? | Radio | ✓ | Gates field 6 |
@@ -279,12 +279,12 @@ should stop being self-service at that point.
 | Message | Sent by | When |
 |---|---|---|
 | Abstract receipt | **Skjemaker**, automatically | On submission of Form 1 |
-| Registration receipt | **Skjemaker**, automatically | On submission of Form 2 |
+| Registration receipt | Nobody | Turned off on 23 December 2026 |
 | Acceptance / rejection | **Committee**, by hand | December 2026, mail-merged from the CSV export |
 | Withdrawal acknowledgement | Committee, by hand | On a withdrawal request (Skjemaker would do it if Form 3 is ever built) |
 | Withdrawal confirmation | **Committee**, by hand | Always manual — it is the authentication step |
 
-Only the two receipts are automatic, and both are sent by UiB's server, not by
+Only the abstract receipt is automatic, and it is sent by UiB's server, not by
 this site and not by anyone on the committee. That is also why the abstract ID has
 to come from Skjemaker: nothing else is in the loop at the moment the receipt
 goes out.
@@ -297,7 +297,7 @@ Skjemaker: **From is `noreply@uib.no` and the field is locked.** It is an
 address no author recognises, so the three mitigations below are all load-bearing
 rather than nice-to-have. As built:
 
-- **Reply-To is `information@wavecoupling2027.eu` on both receipts.** A reply to
+- **Reply-To is `information@wavecoupling2027.eu` on the receipt.** A reply to
   a receipt is a question, and questions go to one place. Reply-To is
   customisable independently of From, and authors do reply to receipts.
 - **The workshop is named in the From display name and the subject**, so the
@@ -319,7 +319,7 @@ by purpose:
 | `abstract@wavecoupling2027.eu` | Where Form 1 delivers submissions | No |
 | `registration@wavecoupling2027.eu` | Where Form 2 delivers registrations | No |
 | `application@wavecoupling2027.eu` | Fee-waiver applications from early-career presenters, which arrive by email and not through a form. Added November 2026 | Yes — in the fee-waiver section of the registration page only |
-| `information@wavecoupling2027.eu` | Every question, whatever it is about: site header and footer, both forms' Reply-To, the withdrawal instruction, and the "if your receipt does not arrive" line on both confirmation pages | Yes — the only one |
+| `information@wavecoupling2027.eu` | Every question, whatever it is about: site header and footer, both forms' Reply-To, the withdrawal instruction, and both confirmation pages | Yes — the only one |
 
 **The split is by direction, not by topic.** One published address means nobody
 has to decide which mailbox their question belongs in, and a question about
@@ -425,9 +425,18 @@ put back.
 > Presenters at an early career stage may apply for a waiver of the registration
 > fee by **30 January 2027**: https://wavecoupling2027.eu/registration/#fee-waiver
 
-**Registration receipt (auto-responder, Form 2).** Echo the category and any
-abstract IDs, so a mistyped one is visible to the author while it can
-still be fixed.
+**Registration receipt (auto-responder, Form 2) — off since 23 December 2026.**
+"Send Confirmation Email to User" is unticked in Form 2's Notification Settings;
+the notification to `registration@wavecoupling2027.eu` stays on. The confirmation
+page is now the only acknowledgement a registrant gets, and was changed with it:
+
+> Thank you — your registration has been received. You will not receive a
+> confirmation email. If you have any questions, please contact
+> information@wavecoupling2027.eu.
+
+To bring the receipt back, tick the box again, check the message body, and change
+the confirmation page to match. While it is off, registrants cannot see a mistyped
+abstract ID after submitting, so check the IDs during reconciliation.
 
 **Withdrawal acknowledgement** — for Form 3 when it exists; until then the
 committee sends the equivalent by hand. Either way it must say that the request
