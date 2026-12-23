@@ -36,10 +36,14 @@ export const CONF = {
   // `abstractDeadlineExtended` is true the site puts a red "(extended)" after
   // the date wherever it gives it, so that nobody counts on a second
   // extension; the Key Dates tile follows the same switch. Form 1 in Skjemaker
-  // deliberately gives no date and sends authors to Key Dates instead (see
-  // docs/forms.md), so a change here needs no change there.
+  // quotes this date in its deadline notice, so change both (see docs/forms.md).
   abstractDeadline: "15 December 2026",
   abstractDeadlineExtended: true,
+  // True once the deadline has passed. The site then says that submission has
+  // closed, except to keynote and dedicated speakers, and stops inviting
+  // abstracts from everyone else; the Key Dates tile reads "(closed)" instead of
+  // "(extended)". It does not close Form 1, which those speakers still use.
+  abstractClosed: true,
   decisionDate: "December 2026",
   // One registration deadline for everyone, presenting or not. It replaced a
   // presenters-only deadline of 12 January 2027 in November 2026 — the
@@ -108,7 +112,8 @@ export const placeholderForms = () =>
     .filter(([, f]) => f.url.includes("REPLACE_WITH"))
     .map(([name]) => name);
 
-// `extended: true` puts a red "(extended)" after the value.
+// `extended: true` puts a red "(extended)" after the value, and `closed: true` a
+// red "(closed)" in its place.
 export const KEY_DATES = [
   { label: "Abstract submission opens", value: "30 Aug 2026" },
   {
@@ -116,6 +121,7 @@ export const KEY_DATES = [
     value: "15 Dec 2026",
     deadline: true,
     extended: CONF.abstractDeadlineExtended,
+    closed: CONF.abstractClosed,
   },
   { label: "Notification of acceptance", value: "Dec 2026" },
   { label: "Registration opens (expected)", value: "Late Dec 2026 / early Jan 2027" },
