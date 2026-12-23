@@ -502,8 +502,8 @@ through `abstractClosed` in `src/config.js`.
 
 Titled "Application for early career / waived registration (partial program)" in
 Skjemaker, and linked from the fee-waiver section of the registration page since
-December 2026. It closes by itself on 30 January 2027 at 23:45. Before the form, applications went by email to
-`application@wavecoupling2027.eu`.
+December 2026. It closes by itself on 30 January 2027 at 23:45. Before the form,
+applications went by email to `application@wavecoupling2027.eu`.
 
 The page repeats these terms from the form, so change both together:
 
