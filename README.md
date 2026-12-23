@@ -82,15 +82,15 @@ element, and `src/App.jsx` renders accordingly.
 
 ## Forms
 
-Abstract submission and registration each use a form in
+Abstract submission, registration and fee-waiver applications each use a form in
 [Skjemaker](https://skjemaker.app.uib.no), UiB's self-hosted MachForm —
 university-hosted (reachable from mainland China, unlike Google Forms), accepts
 PDF/DOCX uploads from external respondents with no login, and sends an automatic
 receipt carrying the abstract ID, which presenting authors quote when
-registering. Field-by-field specifications for both forms are in
+registering. Specifications for the forms are in
 [`docs/forms.md`](docs/forms.md).
 
-While either URL in `src/config.js` is still a `REPLACE_WITH_…` placeholder,
+While any form URL in `src/config.js` is still a `REPLACE_WITH_…` placeholder,
 `npm run dev` shows a red warning banner and CI refuses to deploy.
 
 Abstract templates offered to authors live in `public/downloads/`
@@ -167,6 +167,6 @@ public/
   downloads/                  abstract templates (docx / LaTeX)
   fonts/                      self-hosted Inter + Lora (OFL, see LICENSE there)
   favicon.svg
-docs/forms.md                 Skjemaker field specifications for both forms
+docs/forms.md                 Skjemaker field specifications for the forms
 .github/workflows/deploy.yml  build + Pages deployment
 ```
