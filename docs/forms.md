@@ -489,6 +489,14 @@ Submission are both off (checked 27 November 2026), so it went on accepting
 abstracts past 30 November without any change, and it will go on past
 15 December until someone closes it or schedules it in Skjemaker.
 
+**Abstract submission closed, 15 December 2026, except to keynote and dedicated
+speakers.** Form 1 still accepts entries from anyone with the link (checked
+23 December 2026), and now opens with a notice: "Abstract submission deadline:
+15 December 2026, 23:59 (GMT+1). After the deadline, abstract submission is open
+only to keynote and dedicated speakers." So the form quotes the date again, and
+moving the deadline means editing it there as well. The site says the same
+through `abstractClosed` in `src/config.js`.
+
 ## The registration fee has a hard deadline of December 2026
 
 **Update, November 2026:** the fee is announced as approximately NOK 5,500, with a

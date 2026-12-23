@@ -188,7 +188,11 @@ function Hero() {
           <span>Hosted by {CONF.host}</span>
         </div>
         <div className="hero-actions">
-          <a className="btn btn-primary" href="#abstracts">Submit an Abstract</a>
+          {CONF.abstractClosed ? (
+            <a className="btn btn-primary" href={REGISTRATION_URL}>Registration details</a>
+          ) : (
+            <a className="btn btn-primary" href="#abstracts">Submit an Abstract</a>
+          )}
           <a className="btn btn-outline" href="#for-authors">Information for Authors</a>
         </div>
       </div>
@@ -422,27 +426,41 @@ function AbstractsRegistration() {
         <div className="absreg-grid">
           <div className="absreg-card">
             <h3>Abstract submission</h3>
-            <p>
-              Submit a one-page abstract in PDF format between{' '}
-              <strong>{CONF.abstractOpens}</strong> and{' '}
-              <strong>{CONF.abstractDeadline}</strong>
-              <Extended when={CONF.abstractDeadlineExtended} />. Please start from the
-              template and follow the instructions in{' '}
-              <a href="#for-authors">Information for Authors</a>.
-            </p>
+            {CONF.abstractClosed ? (
+              <p>
+                Abstract submission closed on{' '}
+                <strong>{CONF.abstractDeadline}</strong>. Only keynote and
+                dedicated speakers can still submit; please start from the
+                template and follow the instructions in{' '}
+                <a href="#for-authors">Information for Authors</a>.
+              </p>
+            ) : (
+              <p>
+                Submit a one-page abstract in PDF format between{' '}
+                <strong>{CONF.abstractOpens}</strong> and{' '}
+                <strong>{CONF.abstractDeadline}</strong>
+                <Extended when={CONF.abstractDeadlineExtended} />. Please start from the
+                template and follow the instructions in{' '}
+                <a href="#for-authors">Information for Authors</a>.
+              </p>
+            )}
             <p>
               Every submission receives an email receipt with an abstract
               ID — keep it for later. The receipt is sent automatically from{' '}
               <code>noreply@uib.no</code>; add it to your contacts so the
               receipt is not filtered as spam.
             </p>
+            {/* Once closed, the form is for a few invited people, so it drops to
+                the outline style and says whom it is for. */}
             <a
-              className="btn btn-primary"
+              className={`btn ${CONF.abstractClosed ? 'btn-outline' : 'btn-primary'}`}
               href={FORMS.abstract.url}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Submit an Abstract ↗
+              {CONF.abstractClosed
+                ? 'Form for keynote and dedicated speakers ↗'
+                : 'Submit an Abstract ↗'}
             </a>
           </div>
           <div className="absreg-card">
@@ -489,12 +507,25 @@ function InfoForAuthors() {
             <a href={download('bergen2027-abstract-template.tex')}>LaTeX</a>.
           </li>
           <li>
-            <strong>Submission.</strong> Abstracts are submitted through the{' '}
-            <a href="#abstracts">abstract submission form</a> between{' '}
-            {CONF.abstractOpens} and {CONF.abstractDeadline}
-            <Extended when={CONF.abstractDeadlineExtended} />. You will receive
-            an email receipt with an abstract ID; it is required when
-            registering as a presenting author.
+            <strong>Submission.</strong>{' '}
+            {CONF.abstractClosed ? (
+              <>
+                Abstract submission closed on {CONF.abstractDeadline}. Keynote
+                and dedicated speakers can still submit through the{' '}
+                <a href="#abstracts">abstract submission form</a>. Every
+                submission receives an email receipt with an abstract ID; it is
+                required when registering as a presenting author.
+              </>
+            ) : (
+              <>
+                Abstracts are submitted through the{' '}
+                <a href="#abstracts">abstract submission form</a> between{' '}
+                {CONF.abstractOpens} and {CONF.abstractDeadline}
+                <Extended when={CONF.abstractDeadlineExtended} />. You will receive
+                an email receipt with an abstract ID; it is required when
+                registering as a presenting author.
+              </>
+            )}
           </li>
           <li>
             <strong>Corrections and withdrawals.</strong> Submissions cannot be

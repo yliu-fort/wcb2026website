@@ -65,9 +65,12 @@ Common tasks:
 - **Mark a deadline as extended**: while `abstractDeadlineExtended` in `CONF`
   is true, the abstract deadline carries a red "(extended)" everywhere the site
   gives it, the Key Dates tile included. Any other `KEY_DATES` row takes
-  `extended: true` for the same marker. The abstract form in Skjemaker gives no
-  date of its own and sends authors to Key Dates, so moving the abstract
-  deadline needs no change there.
+  `extended: true` for the same marker. The abstract form in Skjemaker quotes
+  the deadline too and has to be changed there by hand.
+- **Close or reopen abstract submission**: `abstractClosed` in `CONF`. While it
+  is true, the site says submission has closed except to keynote and dedicated
+  speakers. It only changes what the site says; the form in Skjemaker keeps
+  accepting abstracts until someone closes it there.
 
 The site is two pages built from one bundle: the workshop page (`index.html`)
 and the registration page (`registration/index.html`, served at
