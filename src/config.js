@@ -56,12 +56,12 @@ export const CONF = {
   registrationDeadline: "12 February 2027",
   // "Approximately" is the committee's word: the exact amount is not fixed yet.
   registrationFee: "approximately NOK 5,500",
-  // Fee waiver for early-career presenters, applied for by email (see
-  // EMAILS.application) once registration has opened.
+  // Fee waiver for early-career presenters, applied for through FORMS.waiver,
+  // which quotes this date too: change both.
   waiverDeadline: "30 January 2027",
 };
 
-// Both forms are built in Skjemaker (skjemaker.app.uib.no), UiB's self-hosted
+// All the forms are built in Skjemaker (skjemaker.app.uib.no), UiB's self-hosted
 // MachForm: hosted by the university rather than Google, so not blocked from
 // mainland China; accepts submissions with no login; takes PDF/DOCX upload from
 // external respondents; and merges the entry number into its auto-responder,
@@ -77,10 +77,8 @@ export const CONF = {
 // addresses for the forms and are deliberately never published — a published
 // address collects questions whether you want it to or not.
 //
-// `application` is the one exception, added November 2026: it is published, on
-// the registration page only, because fee-waiver applications arrive by email
-// rather than through a form and the committee wants them kept apart from
-// general questions.
+// `application` was published on the registration page from November to December
+// 2026, while fee-waiver applications arrived by email. They now have a form.
 //
 // Whatever changes here has to be carried across to Skjemaker by hand. See
 // docs/forms.md.
@@ -92,8 +90,8 @@ export const EMAILS = {
   // The published contact address: header, footer, both forms' Reply-To, and
   // every "write to us" on the site.
   information: "information@wavecoupling2027.eu",
-  // Fee-waiver applications from early-career presenters. Shown only in the
-  // fee-waiver section of the registration page.
+  // Took fee-waiver applications by email until they moved to a form
+  // (FORMS.waiver) in December 2026. No longer shown on the site.
   application: "application@wavecoupling2027.eu",
 };
 
@@ -103,6 +101,10 @@ export const FORMS = {
   },
   registration: {
     url: "https://skjemaker.app.uib.no/view.php?id=21386961",
+  },
+  // Early-career fee waiver, linked from the registration page.
+  waiver: {
+    url: "https://skjemaker.app.uib.no/view.php?id=22034634",
   },
 };
 

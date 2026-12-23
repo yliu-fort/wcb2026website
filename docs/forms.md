@@ -12,6 +12,7 @@ emails and the forms cannot drift apart.
 |---|---|
 | 1 — Abstract submission | `https://skjemaker.app.uib.no/view.php?id=21385291` |
 | 2 — Registration | `https://skjemaker.app.uib.no/view.php?id=21386961` |
+| 4 — Early-career fee waiver (December 2026) | `https://skjemaker.app.uib.no/view.php?id=22034634` |
 
 Form 3 is deferred by decision and withdrawal runs by email until then.
 `robots.txt` is closed separately, via `SITE.indexable`.
@@ -318,7 +319,7 @@ by purpose:
 |---|---|---|
 | `abstract@wavecoupling2027.eu` | Where Form 1 delivers submissions | No |
 | `registration@wavecoupling2027.eu` | Where Form 2 delivers registrations | No |
-| `application@wavecoupling2027.eu` | Fee-waiver applications from early-career presenters, which arrive by email and not through a form. Added November 2026 | Yes — in the fee-waiver section of the registration page only |
+| `application@wavecoupling2027.eu` | Fee-waiver applications by email, November to December 2026. Applications now go through Form 4 | No, not since December 2026 |
 | `information@wavecoupling2027.eu` | Every question, whatever it is about: site header and footer, both forms' Reply-To, the withdrawal instruction, and the "if your receipt does not arrive" line on both confirmation pages | Yes — the only one |
 
 **The split is by direction, not by topic.** One published address means nobody
@@ -497,6 +498,23 @@ only to keynote and dedicated speakers." So the form quotes the date again, and
 moving the deadline means editing it there as well. The site says the same
 through `abstractClosed` in `src/config.js`.
 
+## Form 4 — Early-career fee waiver
+
+Titled "Application for early career / waived registration (partial program)" in
+Skjemaker, and linked from the fee-waiver section of the registration page since
+December 2026. It closes by itself on 30 January 2027 at 23:45. Before the form,
+applications went by email to `application@wavecoupling2027.eu`.
+
+The page repeats these terms from the form, so change both together:
+
+- Presenting authors only; open until 30 January 2027; each application is
+  assessed individually, up to a maximum number of places.
+- Early career means a PhD student, someone within five years of the PhD, or a
+  faculty member within the first three years of the appointment.
+- It asks for the abstract ID, the accepted presentation format (oral or poster)
+  and up to 300 words on why the support is needed. All three are required, so
+  nobody can apply before hearing whether their abstract was accepted.
+
 ## The registration fee has a hard deadline of December 2026
 
 **Update, November 2026:** the fee is announced as approximately NOK 5,500, with a
@@ -571,7 +589,7 @@ Settled:
 | Review step | Yes — committee reviews, acceptance notification sent |
 | Form structure | Two separate forms |
 | Abstract ID | One ID for the whole lifecycle, issued in the submission receipt and reused in the acceptance email. Skjemaker entry number, prefixed: `B27-{entry_no}` — **built and working** |
-| Registration fee | Approximately NOK 5,500 (November 2026); exact amount and payment route still to be confirmed. Presenters at an early career stage may apply for a waiver by email to `application@wavecoupling2027.eu` by 30 January 2027 |
+| Registration fee | Approximately NOK 5,500 (November 2026); exact amount and payment route still to be confirmed. Presenters at an early career stage may apply for a waiver through Form 4 by 30 January 2027 |
 | Timeline | Registration is expected to open in late December 2026 or early January 2027 (moved from mid-December in December 2026) and closes 12 February 2027, one deadline for everyone |
 | Who builds the forms | Organiser, with their own UiB account |
 | Multiple abstracts per person | Allowed; registration accepts several IDs |
@@ -589,7 +607,6 @@ Open:
 |---|---|
 | File formats, template enforcement, size limits | Built permissively (`pdf, docx, doc`, one file, no cap); tighten once UiB IT answers q1 |
 | Exact fee, and how it is paid | Opening registration, expected late December 2026 or early January 2027. The site says "approximately NOK 5,500" until then |
-| Who counts as early career, and what a waiver application must contain | The fee-waiver section of the registration page, which currently says neither |
 | Cap on presentations per person | Field 6 help text, site copy |
 | Withdrawal deadline, and whether self-service stops once the programme is published | Building Form 3 |
 | Whether post-payment withdrawals belong in Form 3 or stay on email | Building Form 3 |

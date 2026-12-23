@@ -843,24 +843,36 @@ function RegistrationPage() {
       <section className="band scroll-anchor" id="fee-waiver">
         <div className="container reg-body">
           <h2 className="section-title">Fee waiver for early-career presenters</h2>
+          {/* Who qualifies, and what the form asks for, are the form's own terms.
+              If they change in Skjemaker, change them here too. */}
           <p>
-            Presenters at an early career stage may apply to have the
-            registration fee waived. A waiver is granted on application and is
-            not automatic.
+            Presenting authors at an early career stage may apply to have the
+            registration fee waived. A waived registration covers part of the
+            programme. Each application is assessed individually, and the number
+            of places is limited.
           </p>
           <p>
-            Applications are accepted once registration has opened and must
-            arrive by <strong>{CONF.waiverDeadline}</strong>. Send yours to{' '}
-            <a href={`mailto:${EMAILS.application}`}>{EMAILS.application}</a>,
-            quoting your abstract ID.
+            You can apply if you are a PhD student, are within five years of your
+            PhD, or hold a faculty position and are within the first three years
+            of your appointment.
           </p>
-          {/* The committee has not yet settled who counts as early career or
-              what an application must contain. */}
-          <p>More details will follow once applications open.</p>
+          <p>
+            Applications are open until <strong>{CONF.waiverDeadline}</strong>.
+            The form asks for your abstract ID, your accepted presentation format
+            (oral or poster), and up to 300 words on why you need the support.
+          </p>
+          <p>
+            <a
+              className="btn btn-primary"
+              href={FORMS.waiver.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Apply for a fee waiver ↗
+            </a>
+          </p>
           <p className="section-note">
-            This address is for fee-waiver applications only. Every other
-            question — about registration, an abstract, or an invitation
-            letter for a visa — goes to{' '}
+            Questions about the fee waiver go to{' '}
             <a href={`mailto:${EMAILS.information}`}>{EMAILS.information}</a>.
           </p>
         </div>
