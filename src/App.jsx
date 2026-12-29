@@ -12,36 +12,35 @@ import {
   HOSTS,
   PARTNERS,
   VENUE,
+  ACCOMMODATION,
+  FUNDING,
   placeholderForms,
   asset,
   download,
   homeUrl,
-  registrationUrl,
+  pageUrl,
 } from './config.js';
 
 const HOME_URL = homeUrl();
-const REGISTRATION_URL = registrationUrl();
+// The pages beside the workshop page. Each key is the page's folder and its
+// data-page.
+const PAGES = {
+  registration: pageUrl('registration'),
+  application: pageUrl('application'),
+  accommodation: pageUrl('accommodation'),
+};
 
-// Which of the two pages this is. Each HTML entry point (index.html and
-// registration/index.html) names itself on the root element, and both load the
-// same bundle.
+// Which page this is. Each HTML entry point (index.html, registration/index.html
+// and so on) names itself on the root element, and all of them load the same
+// bundle.
 const PAGE =
   (typeof document !== 'undefined' &&
     document.getElementById('root')?.dataset.page) ||
   'home';
 
 // Link to a section of the workshop page. On that page it is a plain in-page
-// anchor; from the registration page it has to name the page as well.
+// anchor; from the other pages it has to name the page as well.
 const section = (id) => (PAGE === 'home' ? `#${id}` : `${HOME_URL}#${id}`);
-
-// Facts in config.js are written to read inside a sentence — "Registration is
-// expected to open in late December 2026 or early January 2027", "The fee is
-// approximately NOK 5,500" — and the
-// date tiles want the same words standing on their own. Capitalising the first
-// letter here is what lets a tile use the config value directly; the tiles used
-// to carry their own shortened copies, which is one fee change away from the
-// page contradicting itself.
-const tile = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ============ Components ============
 
@@ -87,25 +86,27 @@ function TopBar() {
   );
 }
 
-// Nav labels are shorter than the section headings they point at, which is
-// what lets eight of them sit on one row inside the 1100px column — and eight is
-// the limit: the row was measured at 760px and the breakpoint in styles.css is
-// set from that. So when 'Registration' arrived, 'Introduction' became 'About'
-// and 'Authors' gave up its place; Information for Authors is still linked from
-// the hero and from the Abstracts section it sits directly beneath.
+// Nav labels are shorter than the section headings they point at, which is what
+// lets ten of them sit on one row. The header is wider than the 1100px column of
+// the page for the same reason, and the breakpoint in styles.css is set from the
+// width of this row: change the items and both have to be checked again.
+// Information for Authors is not here; it is linked from the hero and sits
+// directly beneath the Abstracts section.
 //
-// 'Registration' is the one item that leaves the workshop page (id null): it
-// opens the registration page — dates, fee, fee waiver — while the 'Register'
-// button beside it opens the form itself.
+// An item is a section of the workshop page (#id) or a page of its own. The
+// 'Registration' item opens the registration page, while the 'Register' button
+// beside it opens the form itself.
 const NAV_ITEMS = [
-  ['About', 'introduction'],
-  ['Speakers', 'speakers'],
-  ['Key Dates', 'key-dates'],
-  ['Abstracts', 'abstracts'],
-  ['Registration', null],
-  ['Venue', 'venue'],
-  ['Organisation', 'organization'],
-  ['Sponsors', 'sponsors'],
+  { label: 'About', id: 'introduction' },
+  { label: 'Speakers', id: 'speakers' },
+  { label: 'Key Dates', id: 'key-dates' },
+  { label: 'Abstracts', id: 'abstracts' },
+  { label: 'Registration', page: 'registration' },
+  { label: 'Application', page: 'application' },
+  { label: 'Accommodation', page: 'accommodation' },
+  { label: 'Venue', id: 'venue' },
+  { label: 'Organisation', id: 'organization' },
+  { label: 'Sponsors', id: 'sponsors' },
 ];
 
 function Header() {
@@ -148,25 +149,27 @@ function Header() {
           <span aria-hidden="true"></span>
         </button>
         <nav className={`nav${open ? ' nav-open' : ''}`} id="site-nav">
-          {NAV_ITEMS.map(([label, id]) => (
+          {NAV_ITEMS.map(({ label, id, page }) => (
             <a
               key={label}
-              href={id ? section(id) : REGISTRATION_URL}
-              aria-current={!id && PAGE === 'registration' ? 'page' : undefined}
+              href={page ? PAGES[page] : section(id)}
+              aria-current={page === PAGE ? 'page' : undefined}
               onClick={() => setOpen(false)}
             >
               {label}
             </a>
           ))}
-          <a
-            className="nav-cta"
-            href={FORMS.registration.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-          >
-            Register
-          </a>
+          {CONF.registrationOpen && (
+            <a
+              className="nav-cta"
+              href={FORMS.registration.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+            >
+              Register
+            </a>
+          )}
         </nav>
       </div>
     </header>
@@ -190,12 +193,17 @@ function Hero() {
         </div>
         <div className="hero-actions">
           {CONF.abstractClosed ? (
-            <a className="btn btn-primary" href={REGISTRATION_URL}>Registration details</a>
+            <a className="btn btn-primary" href={PAGES.registration}>Registration details</a>
           ) : (
             <a className="btn btn-primary" href="#abstracts">Submit an Abstract</a>
           )}
           <a className="btn btn-outline" href="#for-authors">Information for Authors</a>
         </div>
+        {/* Required wording: keep this sentence as it is, on the first screen. */}
+        <p className="hero-open">
+          This workshop is open to everyone with an interest in waves and
+          wave-coupled processes.
+        </p>
       </div>
     </section>
   );
@@ -468,16 +476,22 @@ function AbstractsRegistration() {
           <div className="absreg-card">
             <h3>Registration</h3>
             <p>
-              Registration is expected to open in{' '}
-              <strong>{CONF.registrationOpens}</strong>{' '}
+              {CONF.registrationOpen ? (
+                <>Registration is <strong>open</strong></>
+              ) : (
+                <>
+                  Registration is expected to open in{' '}
+                  <strong>{CONF.registrationOpens}</strong>
+                </>
+              )}{' '}
               and closes on <strong>{CONF.registrationDeadline}</strong>, for
               presenting authors and other participants alike.
             </p>
             <p>
-              The fee, the fee waiver for early-career presenters and how to
-              register are set out on the registration page.
+              The registration types, what they include and the fees are set
+              out on the registration page.
             </p>
-            <a className="btn btn-primary" href={REGISTRATION_URL}>
+            <a className="btn btn-primary" href={PAGES.registration}>
               Registration details
             </a>
           </div>
@@ -545,10 +559,20 @@ function InfoForAuthors() {
           <li>
             <strong>Presentation.</strong> Presentations can only be given by
             registered participants: presenting authors must complete{' '}
-            <a href={REGISTRATION_URL}>registration</a> by{' '}
+            <a href={PAGES.registration}>registration</a> by{' '}
             {CONF.registrationDeadline}. The meeting
             is conducted in plenary; presentation formats and allocated times
             will be communicated with the notification of acceptance.
+          </li>
+          <li>
+            <strong>Accommodation.</strong> Participants book and pay for their
+            own accommodation. A limited number of rooms are held for the
+            workshop at the venue, {VENUE.name}, at a discounted rate:{' '}
+            <strong>{ACCOMMODATION.singleRoom}</strong> for a single room and{' '}
+            <strong>{ACCOMMODATION.doubleRoom}</strong> for a double room, per
+            night with breakfast included. Rooms at this rate must be booked by{' '}
+            {ACCOMMODATION.bookBy}. See{' '}
+            <a href={PAGES.accommodation}>Accommodation</a> for how to reserve.
           </li>
         </ul>
       </div>
@@ -584,8 +608,9 @@ function Venue() {
             <p style={{ marginTop: 16 }}>
               The nearest international airport is Bergen Airport, Flesland
               (BGO), with light rail and bus connections to the city centre.
-              Recommended accommodation and further travel information will be
-              announced.
+              For hotel rooms, see{' '}
+              <a href={PAGES.accommodation}>Accommodation</a>. Further travel
+              information will be announced.
             </p>
             <p>
               {/* Name and city, not the street address: a full address of this
@@ -678,6 +703,16 @@ function Organisers() {
   );
 }
 
+// The ERC project's name, written as the project writes it and linked to its
+// CORDIS record.
+function ErcProject() {
+  return (
+    <a href={FUNDING.ercProjectUrl} target="_blank" rel="noopener noreferrer">
+      {FUNDING.ercProject}
+    </a>
+  );
+}
+
 function Sponsors() {
   return (
     <section className="band scroll-anchor" id="sponsors">
@@ -685,53 +720,64 @@ function Sponsors() {
         <h2 className="section-title">Sponsors</h2>
         <p>
           The workshop is supported by the European Research Council (ERC)
-          through the Starting Grant project Ocean Coupling, and by the
+          through the Starting Grant project <ErcProject />, and by the
           Research Council of Norway through the EVALMIT network.
           {/* TODO: add the ERC grant agreement number and the RCN project
               number to this acknowledgment once provided. */}
         </p>
-        <div className="funding-strip">
-          {/* ERC publishes this as one file: the EU emblem with the spelled-out
-              funding statement, a rule, then the ERC logo. Using it rather than
-              composing the two by hand is what satisfies "the EU emblem and the
-              ERC logo should always be represented together in equal sizing" —
-              the proportions are the ones ERC ships, not ones we chose.
-
-              It also carries the 2021–2027 obligation to spell out "Funded by
-              the European Union" next to the emblem. Sizing against the RCN mark
-              beside it is set in styles.css. */}
-          <div className="funding-item erc-eu-lockup">
-            <img
-              src={asset('logo-erc-eu.png')}
-              alt="Funded by the European Union — European Research Council, established by the European Commission"
-            />
-          </div>
-          {/* Not the Research Council's institutional logo: their brand rules say
-              a funded project must use this dedicated "Funded by" mark instead.
-              English version of Forskningsradet_Stottet-logo. */}
-          <div className="funding-item rcn-mark">
-            <img
-              src={asset('logo-rcn-funded.svg')}
-              alt="Funded by The Research Council of Norway"
-            />
-            <span className="funding-sub">EVALMIT network</span>
-          </div>
-          <div className="funding-item matnorveg-mark">
-            <img
-              src={asset('logo-matnorveg.svg')}
-              alt="MatNorVeg — Norwegian Mathematics Network"
-            />
-          </div>
-        </div>
-        <p className="funding-disclaimer">
-          Funded by the European Union. Views and opinions expressed are
-          however those of the author(s) only and do not necessarily reflect
-          those of the European Union or the European Research Council
-          Executive Agency. Neither the European Union nor the granting
-          authority can be held responsible for them.
-        </p>
+        <FundingStrip />
       </div>
     </section>
+  );
+}
+
+// The funders' marks and the EU disclaimer. Shared by the Sponsors section of
+// the workshop page and the one on the application page, so that the sizing
+// the EU emblem rules depend on cannot differ between the two.
+function FundingStrip() {
+  return (
+    <>
+      <div className="funding-strip">
+        {/* ERC publishes this as one file: the EU emblem with the spelled-out
+            funding statement, a rule, then the ERC logo. Using it rather than
+            composing the two by hand is what satisfies "the EU emblem and the
+            ERC logo should always be represented together in equal sizing" —
+            the proportions are the ones ERC ships, not ones we chose.
+
+            It also carries the 2021–2027 obligation to spell out "Funded by
+            the European Union" next to the emblem. Sizing against the RCN mark
+            beside it is set in styles.css. */}
+        <div className="funding-item erc-eu-lockup">
+          <img
+            src={asset('logo-erc-eu.png')}
+            alt="Funded by the European Union — European Research Council, established by the European Commission"
+          />
+        </div>
+        {/* Not the Research Council's institutional logo: their brand rules say
+            a funded project must use this dedicated "Funded by" mark instead.
+            English version of Forskningsradet_Stottet-logo. */}
+        <div className="funding-item rcn-mark">
+          <img
+            src={asset('logo-rcn-funded.svg')}
+            alt="Funded by The Research Council of Norway"
+          />
+          <span className="funding-sub">EVALMIT network</span>
+        </div>
+        <div className="funding-item matnorveg-mark">
+          <img
+            src={asset('logo-matnorveg.svg')}
+            alt="MatNorVeg — Norwegian Mathematics Network"
+          />
+        </div>
+      </div>
+      <p className="funding-disclaimer">
+        Funded by the European Union. Views and opinions expressed are
+        however those of the author(s) only and do not necessarily reflect
+        those of the European Union or the European Research Council
+        Executive Agency. Neither the European Union nor the granting
+        authority can be held responsible for them.
+      </p>
+    </>
   );
 }
 
@@ -750,10 +796,12 @@ function Footer() {
         </div>
         <div>
           <h4>Quick Links</h4>
-          <div>
+          <div className="footer-links">
             <a href={section('speakers')}>Speakers</a> ·{' '}
             <a href={section('abstracts')}>Abstracts</a> ·{' '}
-            <a href={REGISTRATION_URL}>Registration</a> ·{' '}
+            <a href={PAGES.registration}>Registration</a> ·{' '}
+            <a href={PAGES.application}>Application</a> ·{' '}
+            <a href={PAGES.accommodation}>Accommodation</a> ·{' '}
             <a href={section('venue')}>Venue</a>
           </div>
         </div>
@@ -765,40 +813,376 @@ function Footer() {
   );
 }
 
-// ============ Registration page ============
-// Its own page (registration/index.html) rather than a section of the workshop
-// page, so the fee and the waiver can be linked to directly from emails.
+// ============ Pages beside the workshop page ============
+// Registration, application and accommodation are pages of their own rather than
+// sections of the workshop page, so each can be linked to directly from emails.
+function PageHero({ tag, title, note }) {
+  return (
+    <section className="hero hero-compact">
+      <div className="hero-inner">
+        <span className="tag">{tag}</span>
+        <h1>{title}</h1>
+        <p className="lede">
+          {CONF.dates} · {CONF.city}
+        </p>
+        {note && <p className="hero-open">{note}</p>}
+      </div>
+    </section>
+  );
+}
+
+const PARTIAL_PROGRAMME = [
+  '4 days of scientific programme',
+  '2 coffee breaks daily',
+  '4 lunches',
+  'Networking events',
+];
+const FULL_PROGRAMME = [...PARTIAL_PROGRAMME, 'Conference dinner'];
+
+// A date tile's value while registration is closed. The registration page then
+// gives no registration dates (see `registrationOpen` in config.js); the
+// workshop page keeps the ones it gives.
+function ToBeAnnounced() {
+  return <div className="value tba">To be announced</div>;
+}
+
 function RegistrationPage() {
+  const application = <a href={PAGES.application}>approved application</a>;
+  const open = CONF.registrationOpen;
   return (
     <main>
-      <section className="hero hero-compact">
-        <div className="hero-inner">
-          <span className="tag">{CONF.shortName}</span>
-          <h1>Registration</h1>
-          <p className="lede">
-            {CONF.fullName} · {CONF.dates} · {CONF.city}
+      {/* The organisers' wording (29 December 2026), under the dates. */}
+      <PageHero
+        tag="Registration"
+        title={`Register for the ${CONF.fullName}`}
+        note="The workshop is open to all interested participants. Registration is required for all participants."
+      />
+
+      <section className="band scroll-anchor" id="timeline">
+        <div className="container reg-body">
+          <h2 className="section-title">Timeline</h2>
+          <p>
+            {open ? (
+              <>
+                Key dates for registration and for applications for discounted
+                or no-fee registration.
+              </>
+            ) : (
+              <>
+                Registration is not open yet. Its dates will be announced on this
+                page.
+              </>
+            )}
+          </p>
+          <div className="dates-grid">
+            <div className="date-card">
+              <div className="label">{open ? 'Registration' : 'Registration opens'}</div>
+              {open ? <div className="value">Open now</div> : <ToBeAnnounced />}
+              <p className="note">Open to all participants, presenting or not.</p>
+            </div>
+            <div className="date-card deadline">
+              <div className="label">Application deadline</div>
+              {/* While registration is closed, the tile points to the
+                  application page for this deadline. The "How to apply" box
+                  below gives the date as well. */}
+              <div className="value">
+                {open ? (
+                  CONF.waiverDeadline
+                ) : (
+                  <a href={PAGES.application}>On the Application page</a>
+                )}
+              </div>
+              <p className="note">
+                Discounted or no-fee registration. Presenting authors only.
+              </p>
+            </div>
+            <div className="date-card">
+              <div className="label">Notification</div>
+              <div className="value">Rolling</div>
+              <p className="note">
+                Each application is assessed and answered individually, until the
+                maximum number of places is reached.
+              </p>
+            </div>
+            <div className="date-card deadline">
+              <div className="label">Registration closes</div>
+              {open ? <div className="value">{CONF.registrationDeadline}</div> : <ToBeAnnounced />}
+              <p className="note">Last day to register and pay.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band alt scroll-anchor" id="programme">
+        <div className="container reg-body">
+          <h2 className="section-title">Full and partial programme</h2>
+          <p>
+            Most registrations cover the full programme. The partial programme
+            carries no fee and is available only to approved presenting authors.
+            Every presenting author must register for their abstract to be
+            included in the scientific programme.
+          </p>
+          <div className="option-grid">
+            <div className="option-card">
+              <span className="pill">Full programme</span>
+              <h3>Day 1 to Day 4</h3>
+              <ul>
+                {FULL_PROGRAMME.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+            <div className="option-card">
+              <span className="pill pill-partial">Partial programme</span>
+              <h3>Day 1 to Day 4</h3>
+              <p>Covers part of the programme. No fee, by approval.</p>
+              <ul>
+                {PARTIAL_PROGRAMME.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band scroll-anchor" id="fees">
+        <div className="container reg-body">
+          <h2 className="section-title">Registration fees</h2>
+          {/* The four types are the categories of the registration form, in the
+              same order. If they change in Skjemaker, change them here too. */}
+          {/* The organisers' wording (29 December 2026): keep it as it is. */}
+          <p>
+            There are four registration types. All participants are required to
+            register by the scheduled deadline and responsible for choosing the
+            registration type that suits your contribution.
+          </p>
+          <div className="option-grid option-grid-4">
+            <div className="option-card">
+              <div className="label">Type 1</div>
+              <h3>Regular</h3>
+              <div className="price">{CONF.registrationFee}</div>
+              <p>Full programme. No application needed.</p>
+            </div>
+            <div className="option-card">
+              <div className="label">Type 2</div>
+              <h3>Approved application, discounted</h3>
+              <div className="price">{CONF.discountedFee}</div>
+              <p>
+                Full programme. For eligible presenting authors with
+                an {application}.
+              </p>
+            </div>
+            <div className="option-card">
+              <div className="label">Type 3</div>
+              <h3>Approved application, no fee</h3>
+              <div className="price">No fee</div>
+              <p>
+                Partial programme only. For eligible presenting authors with
+                an {application}.
+              </p>
+            </div>
+            <div className="option-card">
+              <div className="label">Type 4</div>
+              <h3>Regular, approved in advance</h3>
+              <div className="price">Fee waived</div>
+              <p>
+                Full programme. Only for participants approved in advance by the
+                committee.
+              </p>
+            </div>
+          </div>
+          {/* The id is older than this note: emails link to
+              /registration/#fee-waiver. The organisers' wording (29 December
+              2026), which gives the application deadline even while
+              registration is closed. */}
+          <div className="reg-info scroll-anchor" id="fee-waiver">
+            <strong>How to apply for types 2 and 3.</strong> Applications are open
+            to presenting authors only, until {CONF.waiverDeadline}. Each
+            application is assessed individually, and you will be notified
+            individually until the maximum number of places is reached.
+          </div>
+          {/* The committee's disclaimer. It sits directly above the button so that
+              nobody reaches the form from this page without passing it. */}
+          <div className="reg-notice" role="note">
+            <strong>Before you register.</strong> Registration fees are not
+            refunded once paid. You are responsible for the information you enter,
+            including the registration type you choose, so please check it before
+            you submit the form.
+          </div>
+          <div className="join scroll-anchor" id="register">
+            <h2>Ready to join us?</h2>
+            <p>
+              Choose your registration type in the form. Presenting authors also
+              need the abstract ID from their abstract receipt.
+            </p>
+            {open ? (
+              <a
+                className="btn btn-primary"
+                href={FORMS.registration.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Register ↗
+              </a>
+            ) : (
+              <span className="btn btn-soon">Registration not yet open</span>
+            )}
+            <p className="join-note">
+              Questions?{' '}
+              <a href={`mailto:${EMAILS.information}`}>{EMAILS.information}</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function ApplicationPage() {
+  const grant = CONF.grantName;
+  return (
+    <main>
+      <PageHero tag={grant} title={`Apply for the ${grant}`} />
+
+      <section className="band">
+        <div className="container reg-body">
+          <h2 className="section-title">Who can apply for the grant</h2>
+          <p>
+            We value the contributions of participants at the early career stage
+            and are delighted to support their participation. Thanks to our
+            sponsors, we are able to offer the {grant}. A limited number of
+            grants are available.
+          </p>
+          {/* Who qualifies is the application form's own terms. If they change
+              in Skjemaker, change them here too. */}
+          <p>
+            Applications for the grant are open to presenting authors only. You
+            can apply if you meet one of the following criteria:
+          </p>
+          <ul className="authors-list">
+            <li>You are a PhD student, or within five years of your PhD.</li>
+            <li>
+              You hold a faculty position and are within the first three years of
+              your appointment.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="band alt">
+        <div className="container reg-body">
+          <h2 className="section-title">{grant}</h2>
+          {/* On the registration page the grant is type 3, the partial programme
+              at no fee, and type 2, the full programme at the extra cost. */}
+          <p>
+            Our sponsors help make it possible for more researchers to join us in
+            Bergen. Only a limited number of grants are available, and they are
+            awarded after individual assessment. If your application is approved,
+            you will receive the {grant}: your registration fee for the partial
+            programme is covered by our sponsors, with support equivalent to{' '}
+            {CONF.grantAmount}. A successful applicant may opt for the full
+            programme at an extra cost upon registration. The grant is applied
+            directly to your registration fee and covers registration only. It is
+            not paid out as cash, and travel and accommodation are not included.
+            To receive the grant, you need to apply here and have your application
+            approved before you register. What the partial and full programme
+            include and the registration fee options are listed on the{' '}
+            <a href={`${PAGES.registration}#programme`}>registration page</a>.
+          </p>
+          <div className="option-grid grant-grid">
+            <div className="option-card">
+              <div className="label">{grant}</div>
+              <div className="price">{CONF.grantAmount}</div>
+              <p>Applied directly to your registration fee. Not a cash payment.</p>
+            </div>
+          </div>
+          <p className="section-note">
+            Registration with a waived fee is offered to participants approved in
+            advance by the committee.
           </p>
         </div>
       </section>
 
       <section className="band">
-        <div className="container">
+        <div className="container reg-body">
+          <h2 className="section-title">Apply</h2>
+          <div className="dates-grid apply-grid">
+            <div className="date-card deadline">
+              <div className="label">Apply by</div>
+              <div className="value">{CONF.waiverDeadline}</div>
+              <p className="note">We look forward to receiving your application.</p>
+            </div>
+            <div className="date-card">
+              <div className="label">Notification</div>
+              <div className="value">Rolling</div>
+              <p className="note">
+                Each application is considered individually, and we will get back
+                to you individually, until all the grants have been awarded.
+              </p>
+            </div>
+          </div>
+          <p>
+            <a
+              className="btn btn-primary"
+              href={FORMS.waiver.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Apply for the {grant} ↗
+            </a>
+          </p>
+          <p className="section-note">
+            Questions? We are happy to help at{' '}
+            <a href={`mailto:${EMAILS.information}`}>{EMAILS.information}</a>.
+          </p>
+        </div>
+      </section>
+
+      <section className="band alt scroll-anchor" id="sponsors">
+        <div className="container reg-body">
+          <h2 className="section-title">Sponsors</h2>
+          <p>
+            Our sponsors make the {grant} possible. The European Research Council
+            (ERC), through the Starting Grant project <ErcProject />, and the
+            Research Council of Norway, through the EVALMIT network, support the
+            applications of a limited number of approved presenting authors. The
+            workshop itself is not free of charge: the grant is awarded after an
+            individual assessment of each application, and all other participants
+            register by following the{' '}
+            <a href={PAGES.registration}>registration page</a>.
+          </p>
+          <FundingStrip />
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function AccommodationPage() {
+  return (
+    <main>
+      <PageHero tag="Accommodation" title="Hotel rooms at the workshop venue" />
+
+      <section className="band">
+        <div className="container reg-body">
+          <h2 className="section-title">Workshop room rates</h2>
+          <p>
+            A limited number of rooms are reserved for the workshop period at the
+            venue, {VENUE.name} ({VENUE.address.join(', ')}), at a special rate,
+            as follows. Rooms are allocated on a first come, first served basis.
+          </p>
           <div className="dates-grid">
             <div className="date-card">
-              <div className="label">Registration opens (expected)</div>
-              <div className="value">{tile(CONF.registrationOpens)}</div>
+              <div className="label">Single room</div>
+              <div className="value">{ACCOMMODATION.singleRoom}</div>
+              <p className="note">Per night, breakfast included.</p>
             </div>
             <div className="date-card">
-              <div className="label">Registration fee</div>
-              <div className="value">{tile(CONF.registrationFee)}</div>
+              <div className="label">Double room</div>
+              <div className="value">{ACCOMMODATION.doubleRoom}</div>
+              <p className="note">Per night, breakfast included.</p>
             </div>
             <div className="date-card deadline">
-              <div className="label">Fee waiver application deadline</div>
-              <div className="value">{CONF.waiverDeadline}</div>
-            </div>
-            <div className="date-card deadline">
-              <div className="label">Registration deadline</div>
-              <div className="value">{CONF.registrationDeadline}</div>
+              <div className="label">Reservation deadline</div>
+              <div className="value">{ACCOMMODATION.bookBy}</div>
+              <p className="note">Last day to book a room at this rate.</p>
             </div>
           </div>
         </div>
@@ -806,68 +1190,17 @@ function RegistrationPage() {
 
       <section className="band alt">
         <div className="container reg-body">
-          <h2 className="section-title">How to register</h2>
+          <h2 className="section-title">Reservation</h2>
           <p>
-            Registration is expected to open in {CONF.registrationOpens} and
-            must be
-            completed by <strong>{CONF.registrationDeadline}</strong>. The
-            workshop is open to everyone with an interest in waves and
-            wave-coupled processes, and the same deadline applies whether or
-            not you are presenting.
-          </p>
-          <ul className="authors-list">
-            <li>
-              <strong>Presenting authors.</strong> Presentations can only be
-              given by registered participants. The registration form asks for
-              the abstract ID issued with your abstract receipt, so have it to
-              hand.
-            </li>
-            <li>
-              <strong>Other participants.</strong> Participants who are not
-              presenting are equally welcome and register through the same
-              form.
-            </li>
-            <li>
-              <strong>Registration fee.</strong> The fee is{' '}
-              {CONF.registrationFee}. The exact amount and how to pay will be
-              confirmed when registration opens.
-            </li>
-          </ul>
-          <p>
-            <a
-              className="btn btn-primary"
-              href={FORMS.registration.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Register ↗
-            </a>
-          </p>
-        </div>
-      </section>
-
-      <section className="band scroll-anchor" id="fee-waiver">
-        <div className="container reg-body">
-          <h2 className="section-title">Fee waiver for early-career presenters</h2>
-          <p>
-            Presenters at an early career stage may apply to have the
-            registration fee waived. A waiver is granted on application and is
-            not automatic.
-          </p>
-          <p>
-            Applications are accepted once registration has opened and must
-            arrive by <strong>{CONF.waiverDeadline}</strong>. Send yours to{' '}
-            <a href={`mailto:${EMAILS.application}`}>{EMAILS.application}</a>,
-            quoting your abstract ID.
-          </p>
-          {/* The committee has not yet settled who counts as early career or
-              what an application must contain. */}
-          <p>More details will follow once applications open.</p>
-          <p className="section-note">
-            This address is for fee-waiver applications only. Every other
-            question — about registration, an abstract, or an invitation
-            letter for a visa — goes to{' '}
+            Participants are responsible for their own accommodation. Contact{' '}
+            <a href={VENUE.url} target="_blank" rel="noopener noreferrer">
+              {VENUE.name}
+            </a>{' '}
+            to reserve your room and state the reference number. The reference
+            number is required to receive the workshop rate and can be requested
+            by email from{' '}
             <a href={`mailto:${EMAILS.information}`}>{EMAILS.information}</a>.
+            Reservations must be made by {ACCOMMODATION.bookBy}.
           </p>
         </div>
       </section>
@@ -875,14 +1208,21 @@ function RegistrationPage() {
   );
 }
 
+const PAGE_COMPONENTS = {
+  registration: RegistrationPage,
+  application: ApplicationPage,
+  accommodation: AccommodationPage,
+};
+
 export default function App() {
-  if (PAGE === 'registration') {
+  const Page = PAGE_COMPONENTS[PAGE];
+  if (Page) {
     return (
       <>
         <ConfigWarning />
         <TopBar />
         <Header />
-        <RegistrationPage />
+        <Page />
         <Footer />
       </>
     );

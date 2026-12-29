@@ -45,23 +45,33 @@ export const CONF = {
   // "(extended)". It does not close Form 1, which those speakers still use.
   abstractClosed: true,
   decisionDate: "December 2026",
-  // One registration deadline for everyone, presenting or not. It replaced a
-  // presenters-only deadline of 12 January 2027 in November 2026 — the
-  // Skjemaker registration form quotes the date too, so change both.
-  // The opening is an expected window, not a fixed date (moved from
-  // mid-December in December 2026), so every sentence that uses it says "is
-  // expected to open" and the tiles are labelled "(expected)". Form 2 quotes no
-  // opening date, so changing it needs no edit in Skjemaker.
+  // True once registration has opened: the site then says so, and the Register
+  // buttons lead to the form. While false the workshop page gives
+  // `registrationOpens`, an expected window rather than a date, so every
+  // sentence that uses it says "is expected to open". The registration page
+  // gives no registration dates while it is false: they read "To be
+  // announced", and its Register button is greyed out (organisers' decision,
+  // 29 December 2026). It still gives the application deadline,
+  // `waiverDeadline`.
+  registrationOpen: false,
   registrationOpens: "late December 2026 or early January 2027",
+  // One registration deadline for everyone, presenting or not.
   registrationDeadline: "12 February 2027",
-  // "Approximately" is the committee's word: the exact amount is not fixed yet.
-  registrationFee: "approximately NOK 5,500",
-  // Fee waiver for early-career presenters, applied for by email (see
-  // EMAILS.application) once registration has opened.
+  // The fees of registration types 1 and 2, as the registration page gives them.
+  registrationFee: "NOK 5,500",
+  discountedFee: "NOK 1,700",
+  // The grant for approved applicants, as the application page names it. It
+  // covers the fee for the partial programme (type 3), support equivalent to
+  // `grantAmount`; the full programme (type 2) costs the fee less the grant,
+  // `discountedFee`, so the three numbers change together.
+  grantName: "Bergen2027 Registration Grant",
+  grantAmount: "NOK 3,800",
+  // Applications for types 2 and 3 go through FORMS.waiver, which quotes this
+  // date too: change both.
   waiverDeadline: "30 January 2027",
 };
 
-// Both forms are built in Skjemaker (skjemaker.app.uib.no), UiB's self-hosted
+// All the forms are built in Skjemaker (skjemaker.app.uib.no), UiB's self-hosted
 // MachForm: hosted by the university rather than Google, so not blocked from
 // mainland China; accepts submissions with no login; takes PDF/DOCX upload from
 // external respondents; and merges the entry number into its auto-responder,
@@ -77,10 +87,8 @@ export const CONF = {
 // addresses for the forms and are deliberately never published — a published
 // address collects questions whether you want it to or not.
 //
-// `application` is the one exception, added November 2026: it is published, on
-// the registration page only, because fee-waiver applications arrive by email
-// rather than through a form and the committee wants them kept apart from
-// general questions.
+// `application` was published on the registration page from November to December
+// 2026, while fee-waiver applications arrived by email. They now have a form.
 //
 // Whatever changes here has to be carried across to Skjemaker by hand. See
 // docs/forms.md.
@@ -92,8 +100,8 @@ export const EMAILS = {
   // The published contact address: header, footer, both forms' Reply-To, and
   // every "write to us" on the site.
   information: "information@wavecoupling2027.eu",
-  // Fee-waiver applications from early-career presenters. Shown only in the
-  // fee-waiver section of the registration page.
+  // Took fee-waiver applications by email until they moved to a form
+  // (FORMS.waiver) in December 2026. No longer shown on the site.
   application: "application@wavecoupling2027.eu",
 };
 
@@ -103,6 +111,11 @@ export const FORMS = {
   },
   registration: {
     url: "https://skjemaker.app.uib.no/view.php?id=21386961",
+  },
+  // Applications for discounted or no-fee registration, linked from the
+  // application page.
+  waiver: {
+    url: "https://skjemaker.app.uib.no/view.php?id=22034634",
   },
 };
 
@@ -124,8 +137,10 @@ export const KEY_DATES = [
     closed: CONF.abstractClosed,
   },
   { label: "Notification of acceptance", value: "Dec 2026" },
-  { label: "Registration opens (expected)", value: "Late Dec 2026 / early Jan 2027" },
-  { label: "Fee waiver application deadline", value: "30 Jan 2027", deadline: true },
+  CONF.registrationOpen
+    ? { label: "Registration", value: "Open now" }
+    : { label: "Registration opens (expected)", value: "Late Dec 2026 / early Jan 2027" },
+  { label: "Application deadline (discounted or no fee)", value: "30 Jan 2027", deadline: true },
   { label: "Registration deadline", value: "12 Feb 2027", deadline: true },
   { label: "Workshop", value: "12 – 15 April 2027" },
 ];
@@ -261,6 +276,13 @@ export const HOSTS = [
   { name: "Norwegian Meteorological Institute", logo: "logo-met.jpg" },
 ];
 
+// The ERC project named in the Sponsors sections, linked to its CORDIS record.
+// 101164343 is also its grant agreement number.
+export const FUNDING = {
+  ercProject: "OceanCoupling",
+  ercProjectUrl: "https://cordis.europa.eu/project/id/101164343",
+};
+
 // Partner institutions represented on the Organising Committee (hosts excluded).
 export const PARTNERS = [
   { name: "University of Melbourne", logo: "logo-melbourne.png" },
@@ -280,6 +302,21 @@ export const VENUE = {
   address: ["Zander Kaaes gate 6", "5015 Bergen, Norway"],
   lat: 60.39074,
   lon: 5.33439,
+  // The hotel's own page, where the accommodation page sends participants to
+  // book.
+  url: "https://www.debergenske.no/bergen/hotell-overnatting/grand-hotel-terminus",
+};
+
+// Rates for the rooms held for participants at the venue, from the hotel's
+// confirmation of 17 July 2026. Prices are per night with breakfast. The site
+// says "a limited number of rooms" and gives no count (organisers' decision,
+// 29 December 2026). Participants book with the hotel themselves and quote a
+// reference number, which they ask for at the information address: the number
+// and the hotel's booking contact stay off the site.
+export const ACCOMMODATION = {
+  singleRoom: "NOK 1,215",
+  doubleRoom: "NOK 1,515",
+  bookBy: "15 February 2027",
 };
 
 // Resolves a file in public/images/ to a URL that respects `base` from
@@ -290,9 +327,10 @@ export const asset = (file) => `${import.meta.env.BASE_URL}images/${file}`;
 // Same, for files in public/downloads/ (abstract templates).
 export const download = (file) => `${import.meta.env.BASE_URL}downloads/${file}`;
 
-// The site is two HTML pages built from one bundle: the workshop page at the
-// root and the registration page in registration/. Functions, like `asset`, and
-// not constants: scripts/ imports this file under plain Node, where
-// import.meta.env does not exist, so it must not be read at module load.
+// The site is several HTML pages built from one bundle: the workshop page at the
+// root, and registration, application and accommodation in folders of their own.
+// Functions, like `asset`, and not constants: scripts/ imports this file under
+// plain Node, where import.meta.env does not exist, so it must not be read at
+// module load.
 export const homeUrl = () => import.meta.env.BASE_URL;
-export const registrationUrl = () => `${import.meta.env.BASE_URL}registration/`;
+export const pageUrl = (page) => `${import.meta.env.BASE_URL}${page}/`;

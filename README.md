@@ -58,10 +58,21 @@ Common tasks:
   `photo: "organisers/<file>"` on the member's entry in `COMMITTEES`. Both
   sections render through one `Portrait` component, so they stay consistent.
 - **Confirm a tentative speaker**: remove `tentative: true` from their entry.
-- **Change registration dates or the fee**: `registrationOpens`,
-  `registrationDeadline`, `registrationFee` and `waiverDeadline` in `CONF`, plus
-  the matching rows in `KEY_DATES`. The registration form in Skjemaker quotes
-  the deadline too and has to be changed there by hand.
+- **Open registration, or change its dates or fees**: `registrationOpen`,
+  `registrationOpens`, `registrationDeadline`, `registrationFee`,
+  `discountedFee` and `waiverDeadline` in `CONF`, plus the matching rows in
+  `KEY_DATES`. While `registrationOpen` is false, the header has no Register
+  button, the registration page gives no registration dates ("To be
+  announced"; it still gives the application deadline) and its Register button
+  is greyed out ("Registration not yet open"), and the workshop page keeps the
+  expected window and the deadline. The application form in Skjemaker quotes
+  its deadline: change it there by hand.
+- **Change the Registration Grant**: `grantName` and `grantAmount` in `CONF`,
+  shown on the application page. The registration fee less the grant is
+  `discountedFee`, so the three change together.
+- **Change the hotel rates or the booking deadline**: `ACCOMMODATION`, shown on
+  the accommodation page and in Information for Authors. The hotel's booking
+  page is `VENUE.url`.
 - **Mark a deadline as extended**: while `abstractDeadlineExtended` in `CONF`
   is true, the abstract deadline carries a red "(extended)" everywhere the site
   gives it, the Key Dates tile included. Any other `KEY_DATES` row takes
@@ -73,24 +84,26 @@ Common tasks:
   only changes what the site says; the form in Skjemaker keeps accepting
   abstracts until someone closes it there.
 
-The site is two pages built from one bundle: the workshop page (`index.html`)
-and the registration page (`registration/index.html`, served at
-`/registration/`). Each HTML file names its page in `data-page` on the root
-element, and `src/App.jsx` renders accordingly.
+The site is four pages built from one bundle: the workshop page (`index.html`)
+and `registration/`, `application/` and `accommodation/`, each with an
+`index.html` of its own and served at that path. Each HTML file names its page in
+`data-page` on the root element, and `src/App.jsx` renders accordingly. A new page
+needs its HTML file, an entry in `vite.config.js`, and its component and nav item
+in `src/App.jsx`.
 - **Add a logo**: drop the file in `public/images/`, reference it from `HOSTS`
   or `PARTNERS`. Entries with `logo: null` render as text tiles.
 
 ## Forms
 
-Abstract submission and registration each use a form in
+Abstract submission, registration and fee applications each use a form in
 [Skjemaker](https://skjemaker.app.uib.no), UiB's self-hosted MachForm —
 university-hosted (reachable from mainland China, unlike Google Forms), accepts
 PDF/DOCX uploads from external respondents with no login, and sends an automatic
 receipt carrying the abstract ID, which presenting authors quote when
-registering. Field-by-field specifications for both forms are in
+registering. Specifications for the forms are in
 [`docs/forms.md`](docs/forms.md).
 
-While either URL in `src/config.js` is still a `REPLACE_WITH_…` placeholder,
+While any form URL in `src/config.js` is still a `REPLACE_WITH_…` placeholder,
 `npm run dev` shows a red warning banner and CI refuses to deploy.
 
 Abstract templates offered to authors live in `public/downloads/`
@@ -137,8 +150,9 @@ heights in `styles.css` (72px lockup, 40px RCN mark) put the flag at 49.6px
 against 40px, and the MatNorVeg file is held at 48px. The numbers carry comments
 saying so; changing any one means re-checking the others.
 
-Still missing from the acknowledgment text: the ERC grant agreement number and
-the RCN project number.
+The ERC project name links to its CORDIS record (`FUNDING` in `config.js`).
+Still missing from the acknowledgment text: the ERC grant agreement number
+(101164343, the number in that link) and the RCN project number.
 
 ## Deployment
 
@@ -169,6 +183,6 @@ public/
   downloads/                  abstract templates (docx / LaTeX)
   fonts/                      self-hosted Inter + Lora (OFL, see LICENSE there)
   favicon.svg
-docs/forms.md                 Skjemaker field specifications for both forms
+docs/forms.md                 Skjemaker field specifications for the forms
 .github/workflows/deploy.yml  build + Pages deployment
 ```
