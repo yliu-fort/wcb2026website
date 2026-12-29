@@ -20,13 +20,16 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
-    // Two pages, one bundle: the workshop page and registration/. Each HTML
-    // file is an entry so Vite emits dist/registration/index.html, which both
-    // nginx and GitHub Pages serve at /registration/ with no rewrite rule.
+    // Several pages, one bundle: the workshop page and one folder per further
+    // page. Each HTML file is an entry so Vite emits, for example,
+    // dist/registration/index.html, which both nginx and GitHub Pages serve at
+    // /registration/ with no rewrite rule.
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         registration: resolve(import.meta.dirname, 'registration/index.html'),
+        application: resolve(import.meta.dirname, 'application/index.html'),
+        accommodation: resolve(import.meta.dirname, 'accommodation/index.html'),
       },
     },
   },
